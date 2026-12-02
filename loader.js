@@ -1,11 +1,46 @@
 /* Central loader - youcan-designs
    Zid client jdid: zid ster wahed f CLIENTS b domain dyal store -> design (hocine1..hocine4),
    men be3d purge: https://purge.jsdelivr.net/gh/james1937castro-rgb/youcan-designs@main/loader.js */
+/* Anti-inspect: kay7bes right-click w ikhtisarat dyal inspect, w kaytle3 message b English ila tfteh DevTools. */
+(function () {
+  var MSG = "<div style='font:20px sans-serif;text-align:center;padding:20vh 20px'>This page is not available.</div>";
+  var blocked = false;
+  function block() {
+    if (blocked) return;
+    blocked = true;
+    try { document.body.innerHTML = MSG; } catch (e) {}
+  }
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  document.addEventListener("keydown", function (e) {
+    var k = (e.key || "").toUpperCase();
+    var ctrl = e.ctrlKey || e.metaKey;
+    if (
+      e.key === "F12" ||
+      (ctrl && e.shiftKey && ["I", "J", "C", "K"].indexOf(k) > -1) ||
+      (ctrl && k === "U") ||
+      (ctrl && k === "S") ||
+      (e.metaKey && e.altKey && ["I", "J", "C", "U"].indexOf(k) > -1)
+    ) {
+      e.preventDefault();
+      block();
+    }
+  });
+  setInterval(function () {
+    var threshold = 160;
+    var widthDiff = window.outerWidth - window.innerWidth;
+    var heightDiff = window.outerHeight - window.innerHeight;
+    if (widthDiff > threshold || heightDiff > threshold) { block(); return; }
+    var start = Date.now();
+    debugger;
+    if (Date.now() - start > 100) { block(); }
+  }, 1000);
+})();
 (function () {
   var CLIENTS = {
     // "example.com": "hocine1",
     // "www.example.com": "hocine1",
-     "zaidishoop.youcan.store": "hocine2",
+    // "example.myyoucanshop.com": "hocine2"
+    "zaidishoop.youcan.store": "hocine2",
   };
   var host = (window.location.hostname || "").toLowerCase();
   var design = CLIENTS[host] || CLIENTS[host.replace(/^www\./, "")] || CLIENTS["www." + host];
@@ -18,6 +53,7 @@
   var ctrl = document.getElementById("custom-colors-controller");
   if (ctrl && ctrl.parentNode) { ctrl.parentNode.insertBefore(link, ctrl); }
   else { (document.head || document.documentElement).appendChild(link); }
+  window.__hocineOk = design;
   var script = document.createElement("script");
   script.src = base + "script.js";
   script.async = true;

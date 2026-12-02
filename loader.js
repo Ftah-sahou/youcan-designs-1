@@ -25,15 +25,21 @@
       block();
     }
   });
-  setInterval(function () {
-    var threshold = 160;
-    var widthDiff = window.outerWidth - window.innerWidth;
-    var heightDiff = window.outerHeight - window.innerHeight;
-    if (widthDiff > threshold || heightDiff > threshold) { block(); return; }
-    var start = Date.now();
-    debugger;
-    if (Date.now() - start > 100) { block(); }
-  }, 1000);
+  /* DevTools detection ghi f PC: f hatif (touch) ma kaynach, bach ma tbanch risala ghalta l clients. */
+  var isTouch = ("ontouchstart" in window) || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  if (!isTouch) {
+    var hits = 0;
+    setInterval(function () {
+      var threshold = 160;
+      var widthDiff = window.outerWidth - window.innerWidth;
+      var heightDiff = window.outerHeight - window.innerHeight;
+      if (widthDiff > threshold || heightDiff > threshold) { block(); return; }
+      var start = Date.now();
+      debugger;
+      if (Date.now() - start > 250) { hits++; if (hits >= 3) { block(); } }
+      else { hits = 0; }
+    }, 1000);
+  }
 })();
 (function () {
   var CLIENTS = {

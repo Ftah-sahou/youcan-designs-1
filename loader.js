@@ -38,9 +38,14 @@
 (function () {
   var CLIENTS = {
     // "example.com": "hocine1",
-    // "www.example.com": "hocine1",
-    // "example.myyoucanshop.com": "hocine2"
+    "zahwastore.youcan.store": "hocine1",
     "zaidishoop.youcan.store": "hocine2",
+    "kartistore.youcan.store": "hocine3",
+    "taghaossa.youcan.store": "hocine4",
+    "daaykalestore.youcan.store": "hocine4",
+    "nbeauty1.youcan.store": "hocine4", 
+    "zerodix1.youcan.store": "hocine3",
+
   };
   var host = (window.location.hostname || "").toLowerCase();
   var design = CLIENTS[host] || CLIENTS[host.replace(/^www\./, "")] || CLIENTS["www." + host];

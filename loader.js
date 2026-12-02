@@ -5,7 +5,7 @@
   var CLIENTS = {
     // "example.com": "hocine1",
     // "www.example.com": "hocine1",
-    // "example.myyoucanshop.com": "hocine2"
+     "zaidishoop.youcan.store": "hocine2",
   };
   var host = (window.location.hostname || "").toLowerCase();
   var design = CLIENTS[host] || CLIENTS[host.replace(/^www\./, "")] || CLIENTS["www." + host];

@@ -50,8 +50,9 @@
     "taghaossa.youcan.store": "hocine4",
     "daaykalestore.youcan.store": "hocine4",
     "nbeauty1.youcan.store": "hocine4", 
+    "riadboutique.store": "hocine4",
     "zerodix1.youcan.store": "hocine3",
-     "riadboutique.store": "hocine4",
+    
 
   };
   var host = (window.location.hostname || "").toLowerCase();
